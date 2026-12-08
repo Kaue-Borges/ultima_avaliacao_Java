@@ -1,36 +1,37 @@
 # Avaliação 3 - Continuação do campeonato de robos
 
-Boa noite professor, nessa atividade dei continuidade ao sistema de robos da ultima avaliação, dessa vez fiz a parte de salvar os dados dos robos no banco de dados utilizando JDBC e MySQL.
+Boa noite professor, nessa atividade continuei fazendo o sistema de robos da ultima avaliação, dessa vez fiz a parte de salvar os dados dos robos no banco de dados utilizando JDBC e MySQL.
 
 Criei a classe Conexao e a classe RoboDAO, mantive as classes que ja tinha feito na atividade anterior e não adicionei nenhuma opção nova no menu.
 
 Abaixo vou demonstrar os testes que fiz e depois explicar algumas partes do codigo.
 
-## Como executar o projeto
+## O que fazer pra executra o projeto:
 
-Primeiro precisa executar o banco.sql no MySQL Workbench, depois colocar o usuario e a senha do banco no arquivo banco.properties, deixei um arquivo de exemplo junto com o projeto.
+Primeiro precisa executar o banco.sql no MySQL Workbench, depois colocar o usuario e a senha do banco no arquivo banco.properties (pegue isso aqui do db.properties.exemplo), deixei um arquivo de exemplo junto com o projeto.
 
 Os comandos que usei no terminal do VS Code foram esses:
 
-```
+
 mkdir -p out
 javac -encoding UTF-8 -cp ".;lib/mysql-connector-j-26.10.0.jar" -d out atividadeavaliativa/*.java
 java -cp "out;lib/mysql-connector-j-26.10.0.jar" atividadeavaliativa.Main
-```
+
+
 
 ## Cadastro dos robos
 
-Os robos que eu usei nessa atividade foram:
+Dessa vez usei robos diferentes, segue abaixo a lista de robos:
 
 - 22 kaue - ofensivo - ataque 22 defesa 13
 - 1 bolsonaro - defensivo - ataque 22 defesa 13
 - 2 lula - equilibrado - ataque 22 defesa 12
 
-Abaixo vou mostrar a forma de cadastro dos robos dentro do terminal no VS Code.
+Abaixo vou mostrar como cadastrar os robos
 
 Aqui eu cadastrei o primeiro robo, o robo ofensivo:
 
-```
+
 cadastro de robos
 1 Cadastrar robo
 2 Lista dos robos
@@ -49,11 +50,11 @@ me passa o ataque do robo: 22
 me passa a defesa do robo: 13
 qual o tipo do robo? 1 ofensivo, 2 defensivo, 3 equilibrado: 1
 robo cadastrado e salvo no banco.
-```
+
 
 Aqui cadastrei o segundo robo, o defensivo:
 
-```
+
 digite a opção: 1
 me passa o código do robo: 1
 qual o nome do robo? bolsonaro
@@ -61,11 +62,11 @@ me passa o ataque do robo: 22
 me passa a defesa do robo: 13
 qual o tipo do robo? 1 ofensivo, 2 defensivo, 3 equilibrado: 2
 robo cadastrado e salvo no banco.
-```
+
 
 E aqui cadastrei o terceiro robo, o equilibrado:
 
-```
+
 digite a opção: 1
 me passa o código do robo: 2
 qual o nome do robo? lula
@@ -73,7 +74,7 @@ me passa o ataque do robo: 22
 me passa a defesa do robo: 12
 qual o tipo do robo? 1 ofensivo, 2 defensivo, 3 equilibrado: 3
 robo cadastrado e salvo no banco.
-```
+
 
 A parte do cadastro continua praticamente igual a da ultima atividade, a diferença é que agora depois de validar os dados do robo eu uso o RoboDAO pra salvar ele no banco.
 
@@ -81,7 +82,7 @@ A parte do cadastro continua praticamente igual a da ultima atividade, a diferen
 
 Depois de cadastrar os 3 robos fui na opção 2 pra ver se todos tinham sido cadastrados.
 
-```
+
 digite a opção: 2
 
 Codigo: 22
@@ -122,7 +123,7 @@ Empates: 0
 Pontos: 0
 Combates realizados: 0
 Situação: disponível
-```
+
 
 Agora quando seleciono a opção 2 os robos são buscados do banco, não ficam mais salvos só no ArrayList igual na ultima atividade.
 
@@ -130,16 +131,16 @@ Agora quando seleciono a opção 2 os robos são buscados do banco, não ficam m
 
 Primeiro tentei fazer um combate com um codigo que não existia pra ver se a validação ainda estava funcionando.
 
-```
+
 digite a opção: 3
 me passa o código do primeiro robo: 13
 me passa o código do segundo robo: 2
 não deu pra fazer: não consegui encontrar os robos.
-```
+
 
 Depois fiz o combate entre bolsonaro e lula, defensivo contra equilibrado.
 
-```
+
 digite a opção: 3
 me passa o código do primeiro robo: 1
 me passa o código do segundo robo: 2
@@ -182,7 +183,7 @@ dano: 6
 A energia do bolsonaro é: 60
 o vencedor é bolsonaro
 Finish HIMMM
-```
+
 
 Não mudei a parte de calcular o dano dos robos, continua igual a ultima atividade, o que mudei foi que quando acaba a luta eu salvo a energia, pontos, vitorias, derrotas e empates dos dois robos no banco.
 
@@ -190,7 +191,7 @@ Não mudei a parte de calcular o dano dos robos, continua igual a ultima ativida
 
 Depois da luta fui buscar o lula pra ver se os dados dele tinham sido atualizados no banco.
 
-```
+
 digite a opção: 4
 me passa o código do robo: 2
 Codigo: 2
@@ -205,29 +206,29 @@ Empates: 0
 Pontos: 0
 Combates realizados: 1
 Situação: disponível
-```
 
-Como da pra ver ele ficou com 40 de energia e 1 derrota, certinho conforme o combate anterior.
+
+Como da pra ver ele ficou com 40 de energia e 1 derrota, certinho igual o combate de antes
 
 ## Recuperação de energia
 
 Primeiro tentei recuperar 20 de energia do lula, mas ele não tinha pontos pra recuperar.
 
-```
+
 digite a opção: 5
 me passa o código do robo: 2
 quanto de energia você quer recuperar? 20
 não deu pra fazer: esse robo não tem pontos suficientes pra recuperar essa energia.
-```
+
 
 Depois fiz a recuperação do bolsonaro.
 
-```
+
 digite a opção: 5
 me passa o código do robo: 1
 quanto de energia você quer recuperar? 20
 energia recuperada, já salvei no banco.
-```
+
 
 O bolsonaro tinha 60 de energia, ai recuperou 20 e ficou com 80, como ele tinha 3 pontos gastou 2 pra recuperar e ficou com 1 ponto.
 
@@ -237,7 +238,7 @@ Só salvo os dados no banco se o robo conseguir recuperar a energia, se não tiv
 
 Depois fiz uma rodada geral com os 3 robos que estavam cadastrados.
 
-```
+
 digite a opção: 6
 as lutas dessa rodada vão ser essas:
 bolsonaro x kaue
@@ -283,7 +284,7 @@ Finish HIMMM
 
 um ponto de folga salvo para lula
 rodada geral finalizada e salva.
-```
+
 
 Como tinha 3 robos o lula ficou de folga e ganhou 1 ponto, o kaue ganhou a luta e o bolsonaro ficou com 15 de energia.
 
@@ -293,12 +294,12 @@ Na parte da rodada geral eu salvo cada combate separado, pq se der erro em uma l
 
 Depois das lutas fui na opção 7 pra ver como ficou a classificação.
 
-```
+
 digite a opção: 7
 1º | 22 | kaue | Ofensivo | pontos: 3 | vitórias: 1 | derrotas: 0 | empates: 0 | energia: 45
 2º | 1 | bolsonaro | Defensivo | pontos: 1 | vitórias: 1 | derrotas: 1 | empates: 0 | energia: 15
 3º | 2 | lula | Equilibrado | pontos: 1 | vitórias: 0 | derrotas: 1 | empates: 0 | energia: 40
-```
+
 
 O kaue ficou em primeiro pq tinha 3 pontos, o bolsonaro e o lula tinham 1 ponto cada mas o bolsonaro tinha 1 vitoria então ficou em segundo.
 
@@ -306,7 +307,7 @@ A parte de classificar os robos continua igual, só que agora eu busco os dados 
 
 ## Estatísticas
 
-```
+
 digite a opção: 8
 Quantidade de robos: 3
 Média de energia: 33,33
@@ -314,7 +315,7 @@ Robos em recuperação:
 1 - bolsonaro
 Maior aproveitamento:
 kaue: 100,00%
-```
+
 
 O bolsonaro ficou em recuperação pq ficou com menos de 30 de energia e o kaue ficou com 100% de aproveitamento pq lutou uma vez e ganhou.
 
@@ -322,15 +323,15 @@ O bolsonaro ficou em recuperação pq ficou com menos de 30 de energia e o kaue 
 
 Primeiro tentei excluir o bolsonaro pra ver se a regra de exclusão ainda estava funcionando.
 
-```
+
 digite a opção: 9
 me passa o código do robo: 1
 não deu pra fazer: esse robo já lutou, então não dá pra excluir ele.
-```
+
 
 Depois cadastrei outro robo só pra testar a exclusão de um robo que nunca lutou.
 
-```
+
 digite a opção: 1
 me passa o código do robo: 99
 qual o nome do robo? Neymar
@@ -338,11 +339,11 @@ me passa o ataque do robo: 22
 me passa a defesa do robo: 13
 qual o tipo do robo? 1 ofensivo, 2 defensivo, 3 equilibrado: 1
 robo cadastrado e salvo no banco.
-```
+
 
 Fui na opção 2 e o Neymar apareceu na lista.
 
-```
+
 Codigo: 99
 Nome: Neymar
 Tipo: Ofensivo
@@ -355,15 +356,15 @@ Empates: 0
 Pontos: 0
 Combates realizados: 0
 Situação: disponível
-```
+
 
 Depois exclui ele.
 
-```
+
 digite a opção: 9
 me passa o código do robo: 99
 robo excluído do campeonato.
-```
+
 
 Listei os robos novamente e o Neymar não apareceu mais, ficaram só os 3 robos que tinha cadastrado antes.
 
@@ -371,9 +372,9 @@ Listei os robos novamente e o Neymar não apareceu mais, ficaram só os 3 robos 
 
 Tentei cadastrar outro robo usando o codigo 22 que ja era do kaue, o sistema não deixou e retornou isso:
 
-```
+
 não deu pra fazer: já tem um robo com esse código.
-```
+
 
 Fiz a validação no Java e também deixei o codigo como chave primaria na tabela, então o proprio banco não deixa ter 2 robos com o mesmo codigo.
 
@@ -381,20 +382,19 @@ Fiz a validação no Java e também deixei o codigo como chave primaria na tabel
 
 Fechei o programa pra ver se os dados iam continuar salvos.
 
-```
+
 digite a opção: 0
 saindo do programa.
-```
+
 
 Depois abri novamente usando esse comando no terminal:
 
-```
+
 java -cp "out;lib/mysql-connector-j-26.10.0.jar" atividadeavaliativa.Main
-```
 
 Fui na opção 2 e os dados que estavam salvos foram esses:
 
-```
+
 digite a opção: 2
 
 Codigo: 22
@@ -435,7 +435,7 @@ Empates: 0
 Pontos: 1
 Combates realizados: 1
 Situação: disponível
-```
+
 
 Como da pra ver os robos continuaram com os mesmos dados, não voltaram com 100 de energia e 0 pontos quando abri o programa.
 
@@ -445,9 +445,9 @@ Antes quando fechava o programa perdia os dados pq ficavam no ArrayList, agora f
 
 Pra fazer o teste de falha que foi pedido no enunciado usei esse comando no terminal:
 
-```
+
 java -Dteste.falhaCombate=true -cp "out;lib/mysql-connector-j-26.10.0.jar" atividadeavaliativa.Main
-```
+
 
 Antes de fazer o combate listei os robos pra ver como estavam os dados deles.
 
@@ -469,14 +469,14 @@ Depois tentei fazer um combate entre o kaue e o lula usando os codigos 22 e 2.
 
 O sistema retornou isso:
 
-```
+
 deu erro no banco: falha controlada após a primeira atualização.
 confere os dados pela listagem antes de tentar de novo.
-```
+
 
 Depois fui na opção 2 novamente pra ver se tinha mudado alguma coisa.
 
-```
+
 Codigo: 22
 Nome: kaue
 Tipo: Ofensivo
@@ -502,7 +502,7 @@ Empates: 0
 Pontos: 1
 Combates realizados: 1
 Situação: disponível
-```
+
 
 Coloquei aqui só os 2 robos que iam lutar, mas o bolsonaro também continuou com os mesmos dados.
 
@@ -514,21 +514,16 @@ Fechei e abri o programa mais uma vez pra ter certeza que não tinha mudado nada
 
 ### Como fiz o banco de dados
 
-Criei o banco campeonato_robos e dentro dele criei a tabela robo.
-
-Não precisei criar uma tabela pra cada tipo de robo pq todos tem os mesmos atributos, o que muda é a forma que cada um se comporta na luta.
-
-Na tabela coloquei o codigo, nome, tipo, ataque, defesa, energia, vitorias, derrotas, empates e pontos.
+Criei o banco campeonato_robos e dentro dele criei a tabela robo, não precisei criar uma tabela pra cada tipo de robo pq todos tem os mesmos atributos, o que muda é a forma que cada um se comporta na luta na tabela coloquei o codigo, nome, tipo, ataque, defesa, energia, vitorias, derrotas, empates e pontos.
 
 Usei o codigo como chave primaria e coloquei as restrições nos campos pra não deixar salvar dados invalidos.
 
 Pra ver os dados que estão salvos no banco da pra usar esses comandos no MySQL Workbench:
 
-```
+
 USE campeonato_robos;
 
 SELECT * FROM robo;
-```
 
 ### Classe Conexao
 
